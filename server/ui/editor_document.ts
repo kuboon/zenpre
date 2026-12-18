@@ -80,7 +80,7 @@ export function renderEditorDocument(slide?: Slide): string {
 <html lang="ja" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>${escapeHtml(title)} — ZenPre</title>
 <link rel="stylesheet" href="/style.css">
 </head>
