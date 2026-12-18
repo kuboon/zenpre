@@ -205,7 +205,7 @@ ${viewer}
 <html lang="ja" data-theme="${escapeHtml(theme)}">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>${escapeHtml(input.title)} — ZenPre</title>${
     input.card ? cardMeta(input.card, input.title, rendered.pages[0]) : ""
   }
