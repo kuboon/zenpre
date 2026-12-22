@@ -17,6 +17,12 @@ export interface Conn {
   send(down: Down): void;
 }
 
+/** HTTP/MCP 層が必要とする hub 操作(Cloudflare/Deno 実装で共通)。 */
+export interface HubRegistryLike {
+  pendingPosts(talkId: string): PendingPost[] | Promise<PendingPost[]>;
+  publishStage(talkId: string, down: Down): void | Promise<void>;
+}
+
 /** MCP(list_pending_posts)が取得する未承認 post のスナップショット。 */
 export type PendingPost = { text: string; from: string; ts: number };
 

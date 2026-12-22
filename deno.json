@@ -8,6 +8,7 @@
   "tasks": {
     "dev": "deno task --cwd server dev",
     "build": "deno task --cwd bundler build",
+    "build:cloudflare": "deno task --cwd bundler build:cloudflare",
     "test": "deno test -P",
     "check": "deno check && deno lint && deno fmt --check",
     "lint": "deno fmt && deno lint && deno check"

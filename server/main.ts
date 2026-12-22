@@ -1,5 +1,5 @@
 /**
- * Deno Deploy / ローカル用エントリポイント(`deno serve -P ./main.ts`)。
+ * Deno ローカル用エントリポイント(`deno serve -P ./main.ts`)。
  *
  * 本番の永続化は Deno KV。`./repo/deno_kv.ts` は import 時に `Deno.openKv()`
  * を呼ぶため、ここでのみ読み込む。

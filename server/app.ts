@@ -6,9 +6,15 @@
  */
 import { makeRouter, type RouterDeps } from "./router.ts";
 import { HubRegistry, tryHandleWs } from "./relay/relay.ts";
+import type { HubRegistryLike } from "./relay/hub.ts";
 import { handleMcp } from "./mcp.ts";
 
 export type AppDeps = RouterDeps;
+
+export type AppOptions = {
+  hubs?: HubRegistryLike;
+  staticFiles?: boolean;
+};
 
 /**
  * HTML ページに付与する host CSP。author `css` の `url()`/`@import` beacon や
@@ -41,13 +47,17 @@ const SITE_CSP = [
   "form-action 'none'",
 ].join("; ");
 
-/** fetch ハンドラを返す(`Deno.serve` / Deno Deploy から使う)。 */
-export function createApp(deps: AppDeps): (req: Request) => Promise<Response> {
-  const router = makeRouter(deps);
+/** fetch ハンドラを返す(Deno ローカルまたは Cloudflare Worker のアダプターから使う)。 */
+export function createApp(
+  deps: AppDeps,
+  options: AppOptions = {},
+): (req: Request) => Promise<Response> {
+  const router = makeRouter(deps, { staticFiles: options.staticFiles });
   // relay(WS)と MCP は fetch-router の外で捌く(body/upgrade の扱いのため)。
-  const hubs = new HubRegistry();
+  const wsHubs = new HubRegistry();
+  const hubs = options.hubs ?? wsHubs;
   return async (req: Request): Promise<Response> => {
-    const ws = await tryHandleWs(req, { talks: deps.talks, hubs });
+    const ws = await tryHandleWs(req, { talks: deps.talks, hubs: wsHubs });
     if (ws) return ws;
     if (new URL(req.url).pathname === "/mcp") {
       return await handleMcp(req, {
