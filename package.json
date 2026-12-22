@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "scripts": {
+    "build:cloudflare": "deno task build:cloudflare",
+    "deploy:cloudflare": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.175.0"
+  }
+}

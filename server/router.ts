@@ -38,12 +38,16 @@ import { routes } from "./routes.ts";
 export type RouterDeps = { slides: Slides; talks: Talks; timelines: Timelines };
 
 /** Slides/Talks を注入して HTTP router を組み立てる。 */
-export function makeRouter(deps: RouterDeps): Router {
+export function makeRouter(
+  deps: RouterDeps,
+  options: { staticFiles?: boolean } = {},
+): Router {
   const { slides, talks, timelines } = deps;
+  const middleware = options.staticFiles === false
+    ? []
+    : [staticFiles(new URL("../bundled", import.meta.url).pathname)];
   const router = createRouter({
-    middleware: [
-      staticFiles(new URL("../bundled", import.meta.url).pathname),
-    ],
+    middleware,
   });
 
   router.get(routes.home, homeAction);

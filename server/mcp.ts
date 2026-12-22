@@ -22,9 +22,9 @@ import {
 } from "@kuboon/zenpre/play_code.ts";
 import type { Slides } from "./repo/slides.ts";
 import type { Talks } from "./repo/talks.ts";
-import type { HubRegistry } from "./relay/hub.ts";
+import type { HubRegistryLike } from "./relay/hub.ts";
 
-export type McpDeps = { slides: Slides; talks: Talks; hubs: HubRegistry };
+export type McpDeps = { slides: Slides; talks: Talks; hubs: HubRegistryLike };
 
 const SERVER_INFO = { name: "zenpre", version: "0.1.0" };
 const PREFERRED_PROTOCOL = "2025-06-18";
@@ -170,7 +170,7 @@ const TOOLS: ToolDef[] = [
     handler: async (args, { talks, hubs }) => {
       const role = await talks.roleOf(args.talk_id, args.moderator_key);
       if (!role) throw new ToolError("forbidden: invalid key for this talk");
-      return { pending: hubs.pendingPosts(args.talk_id) };
+      return { pending: await hubs.pendingPosts(args.talk_id) };
     },
   },
   {
@@ -193,7 +193,7 @@ const TOOLS: ToolDef[] = [
         );
       }
       const post_id = genPublicId();
-      hubs.publishStage(args.talk_id, {
+      await hubs.publishStage(args.talk_id, {
         kind: "action",
         action: {
           type: "post",

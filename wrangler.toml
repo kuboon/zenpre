@@ -1,0 +1,21 @@
+name = "zenpre"
+main = "cloudflare/dist/worker.js"
+compatibility_date = "2026-12-17"
+
+[assets]
+directory = "./bundled"
+binding = "ASSETS"
+run_worker_first = true
+
+[[kv_namespaces]]
+binding = "ZENPRE_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+preview_id = "REPLACE_WITH_PREVIEW_KV_NAMESPACE_ID"
+
+[[durable_objects.bindings]]
+name = "TALK_ROOM"
+class_name = "TalkDurableObject"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TalkDurableObject"]
